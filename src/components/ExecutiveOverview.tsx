@@ -7,7 +7,8 @@
 
 import React from 'react';
 import { ActiveView } from '../types';
-import { ShieldCheck, Cpu, GitCompare, Play, ArrowRight, Zap, CheckCircle2, Layers, Terminal } from 'lucide-react';
+import { ShieldCheck, Cpu, GitCompare, Play, ArrowRight, Zap, CheckCircle2, Layers, Terminal, Sparkles } from 'lucide-react';
+import { SynchronyLogo } from './SynchronyLogo';
 
 /**
  * Props for ExecutiveOverview component
@@ -15,21 +16,25 @@ import { ShieldCheck, Cpu, GitCompare, Play, ArrowRight, Zap, CheckCircle2, Laye
 interface ExecutiveOverviewProps {
   /** Callback to switch active view tab */
   setActiveView: (view: ActiveView) => void;
-  /** Callback to open local setup modal */
-  onOpenSetup: () => void;
 }
 
 /**
  * Executive Overview Landing View Component
  */
-export const ExecutiveOverview: React.FC<ExecutiveOverviewProps> = ({ setActiveView, onOpenSetup }) => {
+export const ExecutiveOverview: React.FC<ExecutiveOverviewProps> = ({ setActiveView }) => {
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* Hero Welcome Card - Synchrony Clean White Canvas with Gold Accent */}
-      <div className="bg-white text-slate-900 border border-slate-200/90 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-sm relative overflow-hidden border-l-8 border-l-[#FFC72C]">
+      {/* Hero Welcome Card - Synchrony Clean Canvas with Refined Gold Accent */}
+      <div className="bg-gradient-to-br from-white via-slate-50/90 to-amber-50/30 text-slate-900 border-t-4 border-t-[#FFC72C] border-x border-b border-slate-200/90 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-md relative overflow-hidden">
+        {/* Subtle Background Watermark */}
+        <div className="absolute -right-6 -bottom-6 opacity-[0.05] pointer-events-none hidden sm:block">
+          <SynchronyLogo className="w-72 h-72" fill="#0F172A" />
+        </div>
+
         <div className="relative z-10 space-y-4 sm:space-y-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1 bg-slate-900 text-[#FFC72C] rounded-full text-xs font-extrabold uppercase tracking-wider shadow-2xs">
+            <span className="px-3.5 py-1.5 bg-slate-900 text-[#FFC72C] rounded-lg text-xs font-extrabold uppercase tracking-wider shadow-2xs inline-flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#FFC72C]" />
               Tailored for Synchrony Financial Enterprise Architecture
             </span>
           </div>
@@ -53,7 +58,7 @@ export const ExecutiveOverview: React.FC<ExecutiveOverviewProps> = ({ setActiveV
 
             <button
               onClick={() => setActiveView('gateway')}
-              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 rounded-xl font-extrabold text-xs uppercase tracking-wider transition cursor-pointer min-h-[44px]"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 rounded-xl font-extrabold text-xs uppercase tracking-wider transition shadow-2xs cursor-pointer min-h-[44px]"
             >
               <ShieldCheck className="w-4 h-4 text-slate-900 shrink-0" />
               <span>Explore LLM Gateway</span>

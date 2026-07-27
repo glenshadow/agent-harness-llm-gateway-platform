@@ -7,7 +7,7 @@
 
 import React from 'react';
 import { ActiveView, GatewayStatus } from '../types';
-import { ShieldCheck, Cpu, GitCompare, Play, Download, Terminal, Zap, CheckCircle2, AlertCircle, Info } from 'lucide-react';
+import { ShieldCheck, Cpu, GitCompare, Play, Terminal, Zap, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 import { SynchronyLogo } from './SynchronyLogo';
 
 /**
@@ -20,8 +20,6 @@ interface HeaderProps {
   setActiveView: (view: ActiveView) => void;
   /** Backend LLM Gateway status metadata containing API key presence */
   gatewayStatus: GatewayStatus | null;
-  /** Callback trigger to open the Local Setup Guide modal */
-  onOpenSetup: () => void;
 }
 
 /**
@@ -31,7 +29,6 @@ export const Header: React.FC<HeaderProps> = ({
   activeView,
   setActiveView,
   gatewayStatus,
-  onOpenSetup,
 }) => {
   return (
     <header className="z-40 sm:sticky sm:top-0 sm:z-50 bg-white">
@@ -58,14 +55,6 @@ export const Header: React.FC<HeaderProps> = ({
                 </span>
               )}
             </div>
-            <button
-              onClick={onOpenSetup}
-              className="flex items-center gap-1.5 px-3 py-1 bg-[#FFC72C] hover:bg-amber-400 text-slate-900 rounded-lg text-[11px] sm:text-xs font-extrabold transition shadow-xs cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 text-slate-900" />
-              <span className="hidden sm:inline">Local Run &amp; Guide</span>
-              <span className="sm:hidden">Guide</span>
-            </button>
           </div>
         </div>
 
@@ -106,7 +95,14 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Navigation Bar */}
       <div className="bg-white border-b border-slate-200 shadow-xs">
         <div className="max-w-7xl mx-auto px-2.5 sm:px-4 lg:px-8 py-2">
-          <nav className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <nav
+            onWheel={(e) => {
+              if (e.deltaY) {
+                e.currentTarget.scrollLeft += e.deltaY;
+              }
+            }}
+            className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 w-full sm:overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+          >
             <button
               onClick={() => setActiveView('overview')}
               className={`w-full sm:w-auto flex items-center justify-start sm:justify-center gap-2 sm:gap-1.5 px-3.5 sm:px-4 py-2 sm:py-1.5 rounded-xl text-xs transition cursor-pointer whitespace-nowrap min-h-[38px] sm:min-h-[36px] sm:shrink-0 ${

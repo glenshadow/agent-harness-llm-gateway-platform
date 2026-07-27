@@ -152,6 +152,7 @@ export const AgentHarnessVisualizer: React.FC = () => {
   const activeStepDetail = LOOP_STEPS_DATA.find((s) => s.stepNum === selectedLoopStep) || LOOP_STEPS_DATA[0];
 
   const scrollToRef = (ref: React.RefObject<HTMLDivElement | null>) => {
+    if (window.innerWidth >= 640) return;
     const performScroll = () => {
       if (!ref.current) return;
       const headerElem = document.querySelector('header');
@@ -189,7 +190,7 @@ export const AgentHarnessVisualizer: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-              <span className="px-3 py-0.5 rounded-full bg-slate-900 text-[#FFC72C] font-mono text-xs font-extrabold">
+              <span className="px-3.5 py-1 rounded-lg bg-slate-900 text-[#FFC72C] font-mono text-xs font-extrabold">
                 Core Architectural Layer #2
               </span>
               <span className="text-slate-500 text-xs font-mono font-medium">Autonomous Execution Runtime</span>

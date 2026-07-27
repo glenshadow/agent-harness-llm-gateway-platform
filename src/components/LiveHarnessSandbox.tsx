@@ -43,16 +43,6 @@ export const LiveHarnessSandbox: React.FC<LiveHarnessSandboxProps> = ({ hasApiKe
 
   const configRef = useRef<HTMLDivElement>(null);
 
-  // Helper to calculate required textarea rows based on character length and newlines so text never has vertical scrollbars
-  const getEstimatedRows = (text: string, charsPerLine = 32, minRows = 4) => {
-    const lines = text.split('\n');
-    let totalRows = 0;
-    for (const line of lines) {
-      totalRows += Math.max(1, Math.ceil(line.length / charsPerLine));
-    }
-    return Math.max(minRows, totalRows);
-  };
-
   const handleSelectPreset = (preset: AgentPreset) => {
     setSelectedPresetId(preset.id);
     setSystemInstruction(preset.systemInstruction);
@@ -60,6 +50,7 @@ export const LiveHarnessSandbox: React.FC<LiveHarnessSandboxProps> = ({ hasApiKe
     setMaxTransactionLimit(preset.guardrails.maxTransactionLimit);
 
     const scrollToConfig = () => {
+      if (window.innerWidth >= 640) return;
       if (!configRef.current) return;
       const headerElem = document.querySelector('header');
       const isSticky = window.innerWidth >= 640;
@@ -118,7 +109,7 @@ export const LiveHarnessSandbox: React.FC<LiveHarnessSandboxProps> = ({ hasApiKe
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-              <span className="px-3 py-0.5 rounded-full bg-slate-900 text-[#FFC72C] font-mono text-xs font-extrabold">
+              <span className="px-3.5 py-1 rounded-lg bg-slate-900 text-[#FFC72C] font-mono text-xs font-extrabold">
                 Interactive Agent Harness Runner
               </span>
               <span className="text-slate-500 text-xs font-mono font-medium">Live / Simulation Mode</span>
@@ -208,10 +199,10 @@ export const LiveHarnessSandbox: React.FC<LiveHarnessSandboxProps> = ({ hasApiKe
                 Custom Instructions (System Persona):
               </label>
               <textarea
-                rows={getEstimatedRows(systemInstruction, 32, 8)}
+                rows={8}
                 value={systemInstruction}
                 onChange={(e) => setSystemInstruction(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-slate-800 focus:ring-1 focus:ring-slate-800 min-h-[185px] leading-relaxed resize-y"
+                className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-slate-800 focus:ring-1 focus:ring-slate-800 h-[185px] leading-relaxed resize-y overflow-y-auto"
               />
             </div>
 
@@ -338,10 +329,10 @@ export const LiveHarnessSandbox: React.FC<LiveHarnessSandboxProps> = ({ hasApiKe
                   Task Prompt Execution Input:
                 </label>
                 <textarea
-                  rows={getEstimatedRows(taskPrompt, 32, 4)}
+                  rows={4}
                   value={taskPrompt}
                   onChange={(e) => setTaskPrompt(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-slate-800 focus:ring-1 focus:ring-slate-800 min-h-[115px] leading-relaxed resize-y"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl p-3.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-slate-800 focus:ring-1 focus:ring-slate-800 h-[115px] leading-relaxed resize-y overflow-y-auto"
                 />
               </div>
 

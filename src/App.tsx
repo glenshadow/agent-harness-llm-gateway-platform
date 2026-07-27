@@ -15,7 +15,6 @@ import { AgentHarnessVisualizer } from './components/AgentHarnessVisualizer';
 import { ComparisonMatrix } from './components/ComparisonMatrix';
 import { LiveHarnessSandbox } from './components/LiveHarnessSandbox';
 import { AboutPlatform } from './components/AboutPlatform';
-import { LocalSetupGuide } from './components/LocalSetupGuide';
 import { AiChatbot } from './components/AiChatbot';
 import { SynchronyLogo } from './components/SynchronyLogo';
 
@@ -26,11 +25,20 @@ export default function App() {
   // Navigation view state: 'overview' | 'gateway' | 'harness' | 'matrix' | 'sandbox' | 'about'
   const [activeView, setActiveView] = useState<ActiveView>('overview');
 
+  /**
+   * Instantly scroll viewport to top whenever active view changes
+   */
+  const handleViewChange = (view: ActiveView) => {
+    setActiveView(view);
+    window.scrollTo(0, 0);
+  };
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeView]);
+
   // Backend Gateway Health Check response state
   const [gatewayStatus, setGatewayStatus] = useState<GatewayStatus | null>(null);
-
-  // Local CLI Setup & Presentation modal visibility state
-  const [isSetupOpen, setIsSetupOpen] = useState<boolean>(false);
 
   // AI Chatbot open state
   const [isChatOpen, setIsChatOpen] = useState<boolean>(false);
@@ -102,17 +110,15 @@ export default function App() {
       {/* Header Navigation with Active View Controls & Gateway Status Pill */}
       <Header
         activeView={activeView}
-        setActiveView={setActiveView}
+        setActiveView={handleViewChange}
         gatewayStatus={gatewayStatus}
-        onOpenSetup={() => setIsSetupOpen(true)}
       />
 
       {/* Main Viewport Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-4 lg:px-8 pt-4 sm:pt-6 pb-2 sm:pb-3 space-y-4 sm:space-y-6">
         {activeView === 'overview' && (
           <ExecutiveOverview
-            setActiveView={setActiveView}
-            onOpenSetup={() => setIsSetupOpen(true)}
+            setActiveView={handleViewChange}
           />
         )}
 
@@ -127,7 +133,7 @@ export default function App() {
         )}
 
         {activeView === 'about' && (
-          <AboutPlatform setActiveView={setActiveView} />
+          <AboutPlatform setActiveView={handleViewChange} />
         )}
       </main>
 
@@ -151,9 +157,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* Local Setup & CLI Instructions Modal */}
-      <LocalSetupGuide isOpen={isSetupOpen} onClose={() => setIsSetupOpen(false)} />
 
       {/* SyPI AI Chatbot Assistant Launcher & Window */}
       <AiChatbot
