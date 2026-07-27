@@ -1,0 +1,6 @@
+{
+  "name": "Agent Harness & LLM Gateway Platform",
+  "description": "Enterprise Synchrony Financial AI Tech Lead demonstration platform featuring LLM Gateway routing, Agent Execution Harness with PCI-DSS & HIPAA safety guardrails, SyPI / CareCredit MCP matrix, and live interactive credit agent runner.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
